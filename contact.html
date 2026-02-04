@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact - Students Info System</title>
+  <style>
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      margin: 0; padding: 0; 
+      background: #f9faff; 
+      color: #333; 
+    }
+    header {
+      background-color: #3498db;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 1.5px;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #2980b9;
+      padding: 12px 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+    }
+    nav a:hover {
+      background-color: #1c5980;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto 80px;
+      background: white;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #3498db;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin: 15px 0 6px;
+      font-weight: 600;
+    }
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 12px 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+    button {
+      margin-top: 25px;
+      padding: 14px 20px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+    }
+    button:hover {
+      background-color: #1c5980;
+    }
+    .error {
+      color: red;
+      font-size: 0.9em;
+      margin-top: 5px;
+      min-height: 18px;
+    }
+    #students-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 40px;
+    }
+    #students-table th, #students-table td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+    #students-table th {
+      background-color: #3498db;
+      color: white;
+    }
+    #no-data {
+      margin-top: 20px;
+      text-align: center;
+      color: #777;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+<header>Students Info System</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="contact.html" aria-current="page">Contact</a>
+  <a href="help.html">Help</a>
+</nav>
+
+<div class="container">
+  <h1>Add Student</h1>
+  <form id="student-form" novalidate>
+    <label for="name">Student Name</label>
+    <input type="text" id="name" name="name" />
+    <div id="name-error" class="error"></div>
+
+    <label for="age">Age</label>
+    <input type="number" id="age" name="age" min="16" max="25" />
+    <div id="age-error" class="error"></div>
+
+    <label for="class">Class</label>
+    <input type="text" id="class" name="class" />
+    <div id="class-error" class="error"></div>
+
+    <button type="submit">Add Student</button>
+  </form>
+
+  <div id="student-list">
+    <h2>Students List</h2>
+    <table id="students-table" aria-live="polite">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Class</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr id="no-data-row">
+          <td colspan="3" id="no-data">No students added yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script src="java.js"></script>
+</body>
+</html>
